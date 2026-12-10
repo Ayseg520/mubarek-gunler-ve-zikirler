@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
     body {
         background-color: #f5f2e8;
@@ -147,14 +147,93 @@ button:hover {
     background: #244b3d;
     color: white;
 }
+
+@media screen and (max-width: 600px) {
+
+    body {
+        margin: 0;
+        padding: 12px;
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .kart {
+        padding: 16px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        overflow-wrap: break-word;
+    }
+
+    button {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    input, select {
+        font-size: 18px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    input[type="date"] {
+        min-height: 44px;
+        width: 155px;
+        padding: 8px;
+    }
+
+    input[type="number"] {
+        width: 100px;
+        min-height: 44px;
+        padding: 8px;
+    }
+
+    input[type="checkbox"] {
+        width: 25px;
+        height: 25px;
+        vertical-align: middle;
+    }
+
+    .butonlar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    summary {
+        padding: 10px 0;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    #cuzTablosu {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .cuzKutu {
+        font-size: 14px;
+        padding: 12px 4px;
+    }
+
+}
+
 </style>
 
     <meta charset="UTF-8">
-    <title>Üç Aylar Takvimim</title>
+    <title>Mübarek Günler ve Zikirler</title>
 </head>
 <body>
 
-    <h1>Üç Aylar Takvimim</h1>
+    <h1><h1>Mübarek Günler ve Zikirler</h1></h1>
     <p>Hoş geldiniz.</p>
    <div class="butonlar">
     <button onclick="gunDegistir(-1)">❮</button>
