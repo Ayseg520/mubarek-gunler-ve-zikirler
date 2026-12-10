@@ -1,0 +1,1383 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<style>
+    body {
+        background-color: #f5f2e8;
+        font-family: Arial, sans-serif;
+        color: #244b3d;
+        padding: 25px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #244b3d;
+    }
+
+    h2 {
+        color: #8b7952;
+    }
+
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: #244b3d;
+        margin: 10px;
+    }
+
+.kart {
+    background-color: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px #00000015;
+}
+
+#sayac {
+    font-size: 60px;
+    font-weight: bold;
+    text-align: center;
+    color: #244b3d;
+}
+
+button {
+    background-color: #244b3d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #8b7952;
+}
+.butonlar {
+    text-align: center;
+}
+#zikir {
+    display: block;
+    margin: 20px auto;
+    padding: 12px;
+    width: 80%;
+    max-width: 350px;
+    font-size: 20px;
+    border: 2px solid #8b7952;
+    border-radius: 12px;
+    background-color: #f5f2e8;
+    color: #244b3d;
+}
+#tarih {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #8b7952;
+    margin-bottom: 25px;
+}
+#ilerlemeDis {
+    width: 90%;
+    height: 22px;
+    background-color: #e5e5e5;
+    border-radius: 20px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+#ilerlemeIc {
+    width: 0%;
+    height: 100%;
+    background-color: #244b3d;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#yuzde {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #244b3d;
+}
+#hatimBar {
+    appearance: none;
+    width: 100%;
+    height: 25px;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#hatimBar::-webkit-progress-bar {
+    background-color: #e3e3e3;
+    border-radius: 15px;
+}
+
+#hatimBar::-webkit-progress-value {
+    background-color: #244b3d;
+    border-radius: 15px;
+}
+
+#hatimYuzde {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #244b3d;
+}
+#cuzTablosu {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.cuzKutu {
+    background: #f3f0e6;
+    border: 1px solid #b5a477;
+    border-radius: 10px;
+    padding: 15px 5px;
+    text-align: center;
+    font-weight: bold;
+    color: #244b3d;
+}
+
+.cuzTamam {
+    background: #244b3d;
+    color: white;
+}
+</style>
+
+    <meta charset="UTF-8">
+    <title>Üç Aylar Takvimim</title>
+</head>
+<body>
+
+    <h1>Üç Aylar Takvimim</h1>
+    <p>Hoş geldiniz.</p>
+   <div class="butonlar">
+    <button onclick="gunDegistir(-1)">❮</button>
+    <input type="date" id="tarihSec">
+    <button onclick="gunDegistir(1)">❯</button>
+    <button onclick="buguneDon()">Bugün</button>
+</div>
+
+<p id="tarih"></p>
+
+    
+
+<div class="kart">
+
+    <h2>Günlük ibadet takibi</h2>
+
+   <input type="checkbox" id="kuran"> Kur'an okudum
+<br>
+<input type="checkbox" id="tesbih"> Tesbih çektim
+<br>
+<input type="checkbox" id="dua"> Dua ettim
+
+</div>
+
+
+<div class="kart">
+    <h2>Güne Özel Dualar</h2>
+
+    <div id="ozelDualar">
+        Bugüne ait dualar burada görünecek.
+    </div>
+</div>
+
+<div class="kart">
+    <h2>Sahur ve İftar Duaları</h2>
+
+    <details>
+        <summary><b>Sahur Duası</b></summary>
+        <p>Dua metni buraya eklenecek.</p>
+    </details>
+
+    <br>
+
+        
+<details>
+    <summary><b>İftara Yakın Okunacak Dua</b></summary>
+
+    <p dir="rtl" style="font-size:26px; text-align:center;">
+        اللَّهُمَّ يَا وَاسِعَ الْمَغْفِرَةِ اغْفِرْ لِي
+    </p>
+
+    <p><b>Okunuşu:</b>
+    Allâhümme yâ vâsial-mağfiretiğfir lî.</p>
+
+    <p><b>Manası:</b>
+    Allah'ım, bağışlaman sonsuzdur. Beni bağışla.</p>
+</details>
+
+<br>
+
+<details>
+    <summary><b>İftar Esnasında Okunacak Dua</b></summary>
+
+    <p dir="rtl" style="font-size:26px; text-align:center;">
+        اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ
+        وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ
+    </p>
+
+    <p><b>Okunuşu:</b>
+    Allâhümme leke sumtü ve bike âmentü
+    ve aleyke tevekkeltü ve alâ rızkıke eftartü.</p>
+
+    <p><b>Manası:</b>
+    Allah'ım, senin için oruç tuttum, sana inandım,
+    sana güvendim ve verdiğin rızıkla orucumu açtım.</p>
+</details>
+
+<br>
+
+<details>
+    <summary><b>İftardan Sonra Okunacak Dua</b></summary>
+
+    <p dir="rtl" style="font-size:26px; text-align:center;">
+        ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ
+        وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ
+    </p>
+
+    <p><b>Okunuşu:</b>
+    Zehebe'z-zameü vebtelleti'l-urûku
+    ve sebete'l-ecru inşâallah.</p>
+
+    <p><b>Manası:</b>
+    Susuzluk sona erdi, damarlar ıslandı
+    ve Allah dilerse sevabı kazanıldı.</p>
+</details>
+
+</div>
+
+<div class="kart">
+    <h2>Kur'an-ı Kerim Takibim</h2>
+
+    <label>Cüz numarası:</label>
+    <input type="number" id="cuz" min="1" max="30">
+
+    <br><br>
+
+    <label>Başlangıç sayfası:</label>
+    <input type="number" id="baslangic" min="1">
+
+    <br><br>
+
+    <label>Bitiş sayfası:</label>
+    <input type="number" id="bitis" min="1">
+
+    <p id="okunanSayfa"></p>
+    <h3>Günlük Okuma Geçmişim</h3>
+<div id="okumaGecmisi"></div>
+    <h3>Hatim Takibim</h3>
+
+<p id="toplamSayfa">Toplam okunan: 0</p>
+<p id="kalanSayfa">Kalan sayfa: 604</p>
+
+<progress id="hatimBar" value="0" max="604"
+    style="width:100%; height:25px;">
+</progress>
+
+<p id="hatimYuzde">%0 tamamlandı</p>
+<h3>30 Cüz Takibim</h3>
+<div id="cuzTablosu"></div>
+
+    <button onclick="kuranKaydet()">Kaydet</button>
+</div>
+<div class="kart">
+
+    <h2>Dijital Tesbihmatik</h2>
+<select id="zikir">
+    <option>Galip</option>
+    <option>Münciye</option>
+    <option>Nâriye</option>
+    <option>Kelime-i Tevhid</option>
+    <option>Âyetel Kürsî</option>
+    <option>İhlâs-ı Şerif</option>
+    <option>Yâsin-i Şerif</option>
+    <option>İstiğfar</option>
+    <option>Salavat-ı Şerife</option>
+    <option>Havlelela</option>
+    <option>Sübhânallahi ve bihamdihi</option>
+    <option>Sübhânallâhil Hayyil Kayyûm</option>
+    <option>Sübhânallâhil Ehadis Samed</option>
+    <option>Sübhânallâhir Gafûrir Rahîm</option>
+
+<option>Yâ Lâtîfü Celle Celâlühü</option>
+<option>Yâ Rezzâku Celle Celâlühü</option>
+<option>Yâ Azîzü Celle Celâlühü</option>
+<option>Yâ Erhamerrâhimîn</option>
+<option>Yâ Ğaffârazzünûb</option>
+<option>Yâ Muğtikarrigâb</option>
+
+    <option>Yâ Hafîz</option>
+    <option>Ni'mel Hafîz</option>
+    <option>Hasbiyallahu</option>
+    <option>Hasbünallahu</option>
+    <option>İnşirah Suresi</option>
+    <option>Yâ Hayyu Yâ Kayyûm</option>
+    <option>Cünnetül Esmâ</option>
+    <option>Mülk Suresi</option>
+    <option>Vakıa Suresi</option>
+    <option>Allahümme bârik lî fil-mevti</option>
+    <option>Üç Aylar Duası</option>
+</select>
+<details id="duaKutusu" style="margin:20px 0;
+    padding:15px; background:#f3efe4;
+    border:1px solid #b6a16b; border-radius:12px;">
+
+    <summary style="cursor:pointer; font-weight:bold;">
+        📖 Dua metnini göster / gizle
+    </summary>
+
+    <h3 id="duaBaslik"></h3>
+
+    <p id="duaArapca" dir="rtl"
+        style="font-size:28px; text-align:center;
+        line-height:2;"></p>
+
+    <p id="duaOkunus"
+        style="font-size:18px; line-height:1.8;"></p>
+
+    <p id="duaAnlam"
+        style="font-style:italic; line-height:1.6;"></p>
+
+</details>
+    <p id="sayac">0</p>
+    <p id="hedef"></p>
+    <p id="kalan"></p>
+    <div id="ilerlemeDis">
+    <div id="ilerlemeIc"></div>
+</div>
+<p id="yuzde"></p>
+
+
+<div style="text-align:center; margin:25px 0;">
+
+    <button onclick="artir(1)"
+        style="
+        width:160px;
+        height:160px;
+        border-radius:50%;
+        background:#244b3d;
+        color:white;
+        border:4px solid #b6a16b;
+        font-size:20px;
+        font-weight:bold;
+        cursor:pointer;
+        touch-action:manipulation;
+        box-shadow:0 5px 12px #00000030;
+        ">
+        TESBİH ÇEK
+        <br><br>
+        +1
+    </button>
+
+</div>
+
+    <div class="butonlar">
+    <button onclick="artir(-1)">-1</button>
+    <button onclick="artir(1)">+1</button>
+    <button onclick="artir(10)">+10</button>
+    <button onclick="artir(100)">+100</button>
+
+    <br>
+
+    <input type="number" id="ekSayi" min="1" placeholder="Sayı giriniz">
+    <button onclick="topluEkle()">Ekle</button>
+
+    <br>
+
+    <button onclick="sifirla()">Sıfırla</button>
+</div>
+
+</div>
+<div class="kart">
+    <h2>Günlük Zikir Takibim</h2>
+    <div id="takipTablosu"></div>
+</div>
+<script>
+const tarihSec = document.getElementById("tarihSec");
+const kutular = ["kuran", "tesbih", "dua"];
+const zikir = document.getElementById("zikir");
+const hedefler = {
+    "Yâ Lâtîfü Celle Celâlühü": 100,
+    "Yâ Rezzâku Celle Celâlühü": 100,
+    "Yâ Azîzü Celle Celâlühü": 100,
+    "Yâ Erhamerrâhimîn": 100,
+    "Yâ Ğaffârazzünûb": 100,
+    "Yâ Muğtikarrigâb": 100,
+    "Galip": 500,
+    "Münciye": 5,
+    "Nâriye": 5,
+    "Kelime-i Tevhid": 1200,
+    "Âyetel Kürsî": 5,
+    "İhlâs-ı Şerif": 100,
+    "Yâsin-i Şerif": 1,
+    "İstiğfar": 100,
+    "Salavat-ı Şerife": 100,
+    "Havlelela": 500,
+
+    "Sübhânallahi ve bihamdihi": 100,
+    "Sübhânallâhil Hayyil Kayyûm": 100,
+    "Sübhânallâhil Ehadis Samed": 100,
+    "Sübhânallâhir Gafûrir Rahîm": 100,
+
+    "Yâ Hafîz": 129,
+    "Ni'mel Hafîz": 129,
+    "Hasbiyallahu": 7,
+    "Hasbünallahu": 40,
+    "İnşirah Suresi": 100,
+    "Yâ Hayyu Yâ Kayyûm": 33,
+    "Cünnetül Esmâ": 19,
+    "Mülk Suresi": 1,
+    "Vakıa Suresi": 1,
+    "Allahümme bârik lî fil-mevti": 25,
+    "Üç Aylar Duası": 1
+};
+function buguneDon() {
+    tarihSec.value = new Date().toLocaleDateString("sv-SE");
+    kayitlariGoster();
+}
+function kuranKaydet() {
+    const cuz = Number(document.getElementById("cuz").value);
+    const baslangic = Number(document.getElementById("baslangic").value);
+    const bitis = Number(document.getElementById("bitis").value);
+
+    if (!Number.isInteger(cuz) || cuz < 1 || cuz > 30 ||
+        !Number.isInteger(baslangic) || baslangic < 1 ||
+        !Number.isInteger(bitis) || bitis < baslangic) {
+        alert("Lütfen geçerli sayılar giriniz.");
+        return;
+    }
+
+    const toplam = bitis - baslangic + 1;
+
+   const anahtar = tarihSec.value + "_kuranTakip";
+
+const eskiKayit = JSON.parse(localStorage.getItem(anahtar));
+
+const kayitlar = Array.isArray(eskiKayit)
+    ? eskiKayit
+    : eskiKayit ? [eskiKayit] : [];
+
+kayitlar.push({ cuz, baslangic, bitis, toplam });
+
+localStorage.setItem(anahtar, JSON.stringify(kayitlar));
+
+   kayitlariGoster();
+hatimHesapla();
+}
+function gunDegistir(miktar) {
+    const tarih = new Date(tarihSec.value + "T12:00:00");
+    tarih.setDate(tarih.getDate() + miktar);
+    tarihSec.value = tarih.toLocaleDateString("sv-SE");
+    kayitlariGoster();
+}
+function hatimHesapla() {
+    const sayfalar = new Set();
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+
+ if (key.endsWith("_kuranTakip")) {
+    const veri = JSON.parse(localStorage.getItem(key));
+
+    const kayitlar = Array.isArray(veri)
+        ? veri
+        : veri ? [veri] : [];
+
+    for (const kayit of kayitlar) {
+        for (let s = Math.max(1, kayit.baslangic);
+             s <= Math.min(kayit.bitis, 604); s++) {
+            sayfalar.add(s);
+        }
+    }
+}
+    }
+
+    const toplam = sayfalar.size;
+    const kalan = Math.max(0, 604 - toplam);
+    const yuzde = Math.round(toplam / 604 * 100);
+
+    document.getElementById("toplamSayfa").innerText =
+        "Toplam okunan: " + toplam;
+
+
+    document.getElementById("kalanSayfa").innerText =
+        "Kalan sayfa: " + kalan;
+
+    document.getElementById("hatimBar").value = toplam;
+
+    document.getElementById("hatimYuzde").innerText =
+        "%" + yuzde + " tamamlandı";
+        const cuzTablosu = document.getElementById("cuzTablosu");
+cuzTablosu.innerHTML = "";
+
+for (let i = 1; i <= 30; i++) {
+    const ilk = i === 1 ? 1 : (i - 1) * 20 + 2;
+    const son = i === 30 ? 604 : i * 20 + 1;
+
+    let okunan = 0;
+
+    for (let s = ilk; s <= son; s++) {
+        if (sayfalar.has(s)) {
+            okunan++;
+        }
+    }
+
+    const kutu = document.createElement("div");
+    kutu.className = "cuzKutu";
+    kutu.innerText = i + ". Cüz\n" +
+    okunan + " / " + (son - ilk + 1) + " sayfa";
+
+    if (okunan === son - ilk + 1) {
+        kutu.classList.add("cuzTamam");
+        kutu.innerText = i + ". Cüz\n" +
+    okunan + " / " + (son - ilk + 1) + " sayfa ✓";
+    } else if (okunan > 0) {
+        kutu.style.backgroundColor = "#e9d9a6";
+    }
+    kutu.style.cursor = "pointer";
+
+kutu.onclick = function() {
+    let sonraki = ilk;
+
+    while (sonraki <= son && sayfalar.has(sonraki)) {
+        sonraki++;
+    }
+
+    if (sonraki > son) {
+        alert("Bu cüz tamamlandı!");
+        return;
+    }
+
+    document.getElementById("cuz").value = i;
+    document.getElementById("baslangic").value = sonraki;
+    document.getElementById("bitis").value = "";
+};
+    cuzTablosu.appendChild(kutu);
+}
+}
+function kayitlariGoster() {
+    if (!tarihSec.value) return;
+
+function ozelDualariGoster() {
+    const tarih = tarihSec.value;
+    const kutu = document.getElementById("ozelDualar");
+
+    const ozelGunler = {
+        "2026-12-10": "Regaib Kandili",
+        "2026-12-11": "Regâib Gecesi Sonrası Cuma",
+        "2027-01-04": "Miraç Kandili",
+        "2027-01-22": "Berat Kandili",
+        "2027-02-08": "Ramazan-ı Şerif",
+        "2027-03-05": "Kadir Gecesi"
+    };
+
+    let html = "";
+
+    let recebDonem = 0;
+if (tarih >= "2026-12-10" && tarih <= "2026-12-19") {
+    recebDonem = 1;
+}
+else if (tarih >= "2026-12-20" && tarih <= "2026-12-29") {
+    recebDonem = 2;
+}
+else if (tarih >= "2026-12-30" && tarih <= "2027-01-08") {
+    recebDonem = 3;
+}
+if (recebDonem > 0) {
+    html += `
+        <details>
+            <summary>
+                <b>Receb Ayı Hâcet Namazı - ${recebDonem}. Dönem</b>
+            </summary>
+
+            <p>10 rekât hâcet namazı.</p>
+            <p>İki rekâtta bir selam verilir.</p>
+
+            <h4>Her rekâtta:</h4>
+            <p>1 Fâtiha Suresi</p>
+            <p>3 Kâfirûn Suresi</p>
+            <p>3 İhlâs Suresi</p>
+
+            <h4>Namaz Takibim</h4>
+
+            ${Array.from({length:5}, (_, i) => `
+                <label style="display:block; margin:10px 0;">
+                    <input type="checkbox"
+                    ${localStorage.getItem("receb2026_" + recebDonem + "_" + i) === "1" ? "checked" : ""}
+                    onchange="localStorage.setItem(
+                        'receb2026_${recebDonem}_${i}',
+                        this.checked ? '1' : '0'
+                    )">
+                    ${i * 2 + 1}. ve ${i * 2 + 2}. rekât
+                </label>
+            `).join("")}
+<hr>
+
+<h4>Namaz Sonrası Dua – 11 defa</h4>
+
+<p>
+${recebDonem === 1
+? "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü’l-mülkü ve lehü’l-hamdü yuhyî ve yümît ve hüve Hayyün lâ yemût, biyedihi’l-hayr ve hüve alâ külli şey’in kadîr."
+
+: recebDonem === 2
+? "İlâhen Vâhiden Ehaden Sameden Ferden Vitran Hayyen Kayyûmen Dâimen Ebedâ."
+
+: "Allâhümme lâ mânia limâ a‘tayte, velâ mu‘tıye limâ mena‘te, velâ râdde limâ kadayte, velâ mübeddile limâ hakemte, velâ yenfeu ze’l-ceddi minke’l-ceddü. Sübhâne Rabbiye’l-Aliyyi’l-a‘le’l-Vehhâb, Sübhâne Rabbiye’l-Aliyyi’l-a‘le’l-Vehhâb, Sübhâne Rabbiye’l-Aliyyi’l-Kerîmi’l-Vehhâb, yâ Vehhâbü yâ Vehhâbü yâ Vehhâb."
+}
+</p>
+<div style="text-align:center; padding:15px;">
+
+<h3 id="recebDuaSayac">
+${Number(localStorage.getItem("recebDua_" + recebDonem)) || 0} / 11
+</h3>
+
+<button onclick="
+    let n = Number(localStorage.getItem('recebDua_${recebDonem}')) || 0;
+    if(n < 11) {
+        n++;
+        localStorage.setItem('recebDua_${recebDonem}', n);
+        document.getElementById('recebDuaSayac').innerText = n + ' / 11';
+
+        if(n === 11) {
+            if(navigator.vibrate) navigator.vibrate(250);
+            bildirimGoster('Elhamdülillah! Allah kabul etsin.');
+        }
+    }
+" style="width:110px; height:110px;
+border-radius:50%; background:#244b3d;
+color:white; border:3px solid #b6a16b;">
+TESBİH ÇEK +1
+</button>
+
+<br><br>
+
+<button onclick="
+    let n = Number(localStorage.getItem('recebDua_${recebDonem}')) || 0;
+    n = Math.max(0, n - 1);
+    localStorage.setItem('recebDua_${recebDonem}', n);
+    document.getElementById('recebDuaSayac').innerText = n + ' / 11';
+">-1</button>
+
+<button onclick="
+    if(confirm('Sayaç sıfırlansın mı?')) {
+        localStorage.setItem('recebDua_${recebDonem}', 0);
+        document.getElementById('recebDuaSayac').innerText = '0 / 11';
+    }
+">Sıfırla</button>
+
+</div>
+            <p style="font-size:12px; color:#887951;">
+                Kaynak: Duâ ve İbâdetler, Fazilet Neşriyat.
+            </p>
+        </details>
+        <hr>
+    `;
+}
+
+if (tarih >= "2026-12-10" && tarih <= "2026-12-19") {
+    recebDonem = 1;
+}
+
+else if (tarih >= "2026-12-20" && tarih <= "2026-12-29") {
+    recebDonem = 2;
+}
+
+else if (tarih >= "2026-12-30" && tarih <= "2027-01-08") {
+    recebDonem = 3;
+}
+    if (ozelGunler[tarih]) {
+        html += "<h3>" + ozelGunler[tarih] + "</h3>";
+
+        html += `
+            <details>
+                <summary>Günün Duası</summary>
+
+                <p style="font-size:24px; text-align:center;">
+                    رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ
+                </p>
+
+                <p>Rabbenâ tekabbel minnâ inneke entes-semîul-alîm.</p>
+
+                <p><i>Rabbimiz! Bizden kabul buyur.
+                Şüphesiz sen işiten ve bilensin.</i></p>
+            </details>
+        `;
+    }
+
+if (tarih === "2026-12-10") {
+    html += `
+        <details>
+            <summary><b>12 Rekât Hâcet Namazı</b></summary>
+
+            <p>Akşam ile yatsı namazı arasında.</p>
+            <p>İki rekâtta bir selam verilir.</p>
+
+<h4>Namaz Takibim</h4>
+
+${Array.from({length:6}, (_, i) => `
+    <label style="display:block; margin:10px 0;">
+        <input type="checkbox"
+            ${localStorage.getItem(tarih + "_hacet_" + i) === "1" ? "checked" : ""}
+            onchange="localStorage.setItem(
+                '${tarih}_hacet_${i}',
+                this.checked ? '1' : '0'
+            )">
+        ${i * 2 + 1}. ve ${i * 2 + 2}. rekât
+    </label>
+`).join("")}
+
+<hr>
+
+
+            <h4>Her rekâtta:</h4>
+            <p>1 Fâtiha Suresi</p>
+            <p>3 Kadir Suresi</p>
+            <p>12 İhlâs Suresi</p>
+
+            <h4>Namazdan sonra:</h4>
+
+            <p><b>7 defa Salât-ı Ümmiyye</b></p>
+            <p>Allâhümme salli alâ seyyidinâ
+            Muhammedini'n-Nebiyyi'l-Ümmiyyi
+            ve alâ âlihî ve sahbihî ve sellim.</p>
+
+<div style="text-align:center; padding:15px;">
+    <h3 id="salati7">
+        ${Number(localStorage.getItem(tarih + "_salati7")) || 0} / 7
+    </h3>
+
+    <button onclick="
+        let n = Number(localStorage.getItem('${tarih}_salati7')) || 0;
+        if(n < 7) {
+            n++;
+            localStorage.setItem('${tarih}_salati7', n);
+            document.getElementById('salati7').innerText = n + ' / 7';
+            if(n === 7) {
+                bildirimGoster('Elhamdülillah! Allah kabul etsin.');
+                if(navigator.vibrate) navigator.vibrate(250);
+            }
+        }
+    " style="width:110px; height:110px; border-radius:50%;
+             background:#244b3d; color:white;
+             border:3px solid #b6a16b;">
+        TESBİH ÇEK +1
+    </button>
+
+<div style="margin-top:12px;">
+
+    <button onclick="
+        let n = Number(localStorage.getItem('${tarih}_salati7')) || 0;
+        n = Math.max(0, n - 1);
+        localStorage.setItem('${tarih}_salati7', n);
+        document.getElementById('salati7').innerText = n + ' / 7';
+    ">-1</button>
+
+    <button onclick="
+        if(confirm('Sayaç sıfırlansın mı?')) {
+            localStorage.setItem('${tarih}_salati7', 0);
+            document.getElementById('salati7').innerText = '0 / 7';
+        }
+    ">Sıfırla</button>
+
+</div>
+
+</div>
+
+            <p><b>Birinci secdede 70 defa:</b></p>
+            <p>Sübbûhun Kuddûsün Rabbünâ ve
+            Rabbü'l-melâiketi ve'r-Rûh.</p>
+
+<div style="text-align:center; padding:15px;">
+    <h3 id="secde1">
+        ${Number(localStorage.getItem(tarih + "_secde1")) || 0} / 70
+    </h3>
+
+    <button onclick="
+        let n = Number(localStorage.getItem('${tarih}_secde1')) || 0;
+        if(n < 70) {
+            n++;
+            localStorage.setItem('${tarih}_secde1', n);
+            document.getElementById('secde1').innerText = n + ' / 70';
+            if(n === 70) {
+                bildirimGoster('Elhamdülillah! Allah kabul etsin.');
+                if(navigator.vibrate) navigator.vibrate(250);
+            }
+        }
+    " style="width:110px; height:110px; border-radius:50%;
+             background:#244b3d; color:white;
+             border:3px solid #b6a16b;">
+        TESBİH ÇEK +1
+    </button>
+</div>
+
+            <p><b>Secdeden kalkınca 1 defa:</b></p>
+            <p>Rabbiğfir verham ve tecâvez ammâ
+            ta'lem. İnneke ente'l-e'azzü'l-ekram.</p>
+
+            <p><b>İkinci secdede 70 defa:</b></p>
+            <p>Sübbûhun Kuddûsün Rabbünâ ve
+            Rabbü'l-melâiketi ve'r-Rûh.</p>
+
+<div style="text-align:center; padding:15px;">
+    <h3 id="secde2">
+        ${Number(localStorage.getItem(tarih + "_secde2")) || 0} / 70
+    </h3>
+
+    <button onclick="
+        let n = Number(localStorage.getItem('${tarih}_secde2')) || 0;
+        if(n < 70) {
+            n++;
+            localStorage.setItem('${tarih}_secde2', n);
+            document.getElementById('secde2').innerText = n + ' / 70';
+            if(n === 70) {
+                bildirimGoster('Elhamdülillah! Allah kabul etsin.');
+                if(navigator.vibrate) navigator.vibrate(250);
+            }
+        }
+    " style="width:110px; height:110px; border-radius:50%;
+             background:#244b3d; color:white;
+             border:3px solid #b6a16b;">
+        TESBİH ÇEK +1
+    </button>
+</div>
+
+            <h4>Son dua:</h4>
+            <p>Allâhümme bârik lenâ Recebe ve
+            Şa'bân ve belliğnâ Ramazân.</p>
+
+        </details>
+    `;
+}
+
+if (tarih === "2026-12-11") {
+    html += `
+        <details>
+            <summary><b>4 Rekât Teşekkür Namazı</b></summary>
+
+            <p>Öğle ile ikindi namazı arasında.</p>
+            <p>İki rekâtta bir selam verilir.</p>
+
+
+<h4>Namaz Takibim</h4>
+
+${Array.from({length:2}, (_, i) => `
+    <label style="display:block; margin:10px 0;">
+        <input type="checkbox"
+            ${localStorage.getItem(tarih + "_tesekkur_" + i) === "1" ? "checked" : ""}
+            onchange="localStorage.setItem(
+                '${tarih}_tesekkur_${i}',
+                this.checked ? '1' : '0'
+            )">
+        ${i * 2 + 1}. ve ${i * 2 + 2}. rekât
+    </label>
+`).join("")}
+
+<hr>
+
+            <h4>Her rekâtta:</h4>
+            <p>1 Fâtiha Suresi</p>
+            <p>7 Âyetel Kürsî</p>
+            <p>5 İhlâs Suresi</p>
+            <p>5 Felak Suresi</p>
+            <p>5 Nâs Suresi</p>
+
+            <h4>Namazdan sonra:</h4>
+
+            <p><b>25 defa Havlevela:</b></p>
+            <p>Lâ havle velâ kuvvete illâ
+            billâhi'l-Aliyyi'l-Azîmi'l-Kebîri'l-Müteâl.</p>
+
+
+<div style="text-align:center; padding:15px;">
+    <h3 id="havle25">
+        ${Number(localStorage.getItem(tarih + "_havle25")) || 0} / 25
+    </h3>
+
+    <button onclick="
+        let n = Number(localStorage.getItem('${tarih}_havle25')) || 0;
+        if(n < 25) {
+            n++;
+            localStorage.setItem('${tarih}_havle25', n);
+            document.getElementById('havle25').innerText = n + ' / 25';
+            if(n === 25) {
+                bildirimGoster('Elhamdülillah! Allah kabul etsin.');
+                if(navigator.vibrate) navigator.vibrate(250);
+            }
+        }
+    " style="width:110px; height:110px; border-radius:50%;
+             background:#244b3d; color:white;
+             border:3px solid #b6a16b;">
+        TESBİH ÇEK +1
+    </button>
+</div>
+
+            <p><b>25 defa İstiğfar:</b></p>
+            <p>Estağfirullah el-Azim ve etûbü ileyk.</p>
+
+<div style="text-align:center; padding:15px;">
+    <h3 id="istigfar25">
+        ${Number(localStorage.getItem(tarih + "_istigfar25")) || 0} / 25
+    </h3>
+
+    <button onclick="
+        let n = Number(localStorage.getItem('${tarih}_istigfar25')) || 0;
+        if(n < 25) {
+            n++;
+            localStorage.setItem('${tarih}_istigfar25', n);
+            document.getElementById('istigfar25').innerText = n + ' / 25';
+            if(n === 25) {
+                bildirimGoster('Elhamdülillah! Allah kabul etsin.');
+                if(navigator.vibrate) navigator.vibrate(250);
+            }
+        }
+    " style="width:110px; height:110px; border-radius:50%;
+             background:#244b3d; color:white;
+             border:3px solid #b6a16b;">
+        TESBİH ÇEK +1
+    </button>
+</div>
+
+            <p>Ardından dua edilir.</p>
+
+        </details>
+    `;
+}
+
+if (tarih === "2026-12-10" ||
+    tarih === "2026-12-11") {
+    html += `
+        <p style="font-size:12px; color:#887951;">
+            Kaynak: Duâ ve İbâdetler, Fazilet Neşriyat.
+        </p>
+    `;
+}
+
+    kutu.innerHTML = html || "Bugüne özel dua bulunmuyor.";
+}
+
+
+    ozelDualariGoster();
+
+const veri = JSON.parse(
+    localStorage.getItem(tarihSec.value + "_kuranTakip")
+);
+
+const kayitlar = Array.isArray(veri)
+    ? veri
+    : veri ? [veri] : [];
+
+const sonKayit = kayitlar[kayitlar.length - 1];
+const gecmis = document.getElementById("okumaGecmisi");
+gecmis.innerHTML = "";
+
+if (kayitlar.length === 0) {
+    gecmis.innerText = "Henüz okuma kaydı yok.";
+}
+
+for (const kayit of kayitlar) {
+    const satir = document.createElement("p");
+
+    satir.innerText =
+        kayit.cuz + ". Cüz | Sayfa " +
+        kayit.baslangic + " - " +
+        kayit.bitis + " | " +
+        kayit.toplam + " sayfa";
+
+    gecmis.appendChild(satir);
+}
+
+document.getElementById("cuz").value =
+    sonKayit ? sonKayit.cuz : "";
+
+document.getElementById("baslangic").value =
+    sonKayit ? sonKayit.baslangic : "";
+
+document.getElementById("bitis").value =
+    sonKayit ? sonKayit.bitis : "";
+
+const gunlukSayfalar = new Set();
+
+for (const kayit of kayitlar) {
+    for (let s = Math.max(1, kayit.baslangic);
+         s <= Math.min(kayit.bitis, 604); s++) {
+        gunlukSayfalar.add(s);
+    }
+}
+
+document.getElementById("okunanSayfa").innerText =
+    "Bugün okunan sayfa: " + gunlukSayfalar.size;
+
+    const tarih = new Date(tarihSec.value + "T12:00:00");
+
+    document.getElementById("tarih").innerText =
+        tarih.toLocaleDateString("tr-TR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            weekday: "long"
+        });
+
+    kutular.forEach(function(id) {
+        const kutu = document.getElementById(id);
+        const kayit = tarihSec.value + "_" + id;
+        kutu.checked = localStorage.getItem(kayit) === "true";
+    });
+
+    goster();
+}
+
+kutular.forEach(function(id) {
+    const kutu = document.getElementById(id);
+
+    kutu.addEventListener("change", function() {
+        const kayit = tarihSec.value + "_" + id;
+        localStorage.setItem(kayit, kutu.checked);
+    });
+});
+
+function anahtar() {
+    return tarihSec.value + "_zikir_" + zikir.value;
+}
+function tabloGoster() {
+    let html = `<table style="width:100%; border-collapse:collapse;">
+        <tr style="background:#244b3d; color:white;">
+            <th>Zikir</th>
+            <th>Hedef</th>
+            <th>Okunan</th>
+            <th>Kalan</th>
+        </tr>`;
+
+    for (let isim in hedefler) {
+        if (!aktifZikir(isim)) continue;
+        let hedef = hedefler[isim];
+        let kayit = tarihSec.value + "_zikir_" + isim;
+        let okunan = Number(localStorage.getItem(kayit)) || 0;
+        let kalan = Math.max(0, hedef - okunan);
+        let renk = kalan === 0 ? "#d4edda" : "#ffffff";
+
+        html += `
+        <tr style="background:${renk}; text-align:center;">
+            <td style="padding:12px; border-bottom:1px solid #ddd;">${isim}</td>
+            <td>${hedef}</td>
+            <td>${okunan}</td>
+            <td>${kalan === 0 ? "✓" : kalan}</td>
+        </tr>`;
+    }
+
+    html += "</table>";
+    document.getElementById("takipTablosu").innerHTML = html;
+}
+const duaMetinleri = {
+
+    "Yâ Lâtîfü Celle Celâlühü": {
+        arapca: "يَا لَطِيفُ جَلَّ جَلَالُهُ",
+        okunus: "Yâ Lâtîfü Celle Celâlühü",
+        anlam: "Ey kullarına lütuf ve ihsanda bulunan Allah!"
+    },
+
+    "Yâ Rezzâku Celle Celâlühü": {
+        arapca: "يَا رَزَّاقُ جَلَّ جَلَالُهُ",
+        okunus: "Yâ Rezzâku Celle Celâlühü",
+        anlam: "Ey bütün canlıların rızkını veren Allah!"
+    },
+
+    "Yâ Azîzü Celle Celâlühü": {
+        arapca: "يَا عَزِيزُ جَلَّ جَلَالُهُ",
+        okunus: "Yâ Azîzü Celle Celâlühü",
+        anlam: "Ey mutlak güç ve izzet sahibi Allah!"
+    },
+
+    "Yâ Erhamerrâhimîn": {
+        arapca: "يَا أَرْحَمَ الرَّاحِمِينَ",
+        okunus: "Yâ Erhamerrâhimîn",
+        anlam: "Ey merhametlilerin en merhametlisi!"
+    },
+
+    "Yâ Ğaffârazzünûb": {
+        arapca: "يَا غَفَّارَ الذُّنُوبِ",
+        okunus: "Yâ Ğaffârazzünûb",
+        anlam: "Ey günahları çokça bağışlayan Allah!"
+    },
+
+    "Yâ Muğtikarrigâb": {
+        arapca: "يَا مُعْتِقَ الرِّقَابِ",
+        okunus: "Yâ Mu'tikarrikâb",
+        anlam: "Ey kullarını azat eden, kurtuluşa erdiren Allah!"
+    },
+
+
+    "İstiğfar": {
+        arapca: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْكَ",
+        okunus: "Estağfirullah el-Azîm ve etûbü ileyk.",
+        anlam: "Yüce Allah'tan bağışlanma dilerim ve Sana tövbe ederim."
+    },
+
+    "Sübhânallahi ve bihamdihi": {
+        arapca: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+        okunus: "Sübhânallahi ve bihamdihi.",
+        anlam: "Allah'ı hamd ile tesbih ederim."
+    },
+
+    "Üç Aylar Duası": {
+        arapca: "اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ",
+        okunus: "Allahümme bârik lenâ fî Recebe ve Şa'bân ve belliğnâ Ramazân.",
+        anlam: "Allah'ım, Receb ve Şaban aylarını bize mübarek kıl ve bizi Ramazan'a ulaştır."
+    }
+};    
+function duaGoster() {
+    Object.assign(duaMetinleri, {
+
+    "Kelime-i Tevhid": {
+        arapca: "لَا إِلٰهَ إِلَّا اللَّهُ",
+        okunus: "Lâ ilâhe illallah.",
+        anlam: "Allah'tan başka ilah yoktur."
+    },
+
+    "Salavat-ı Şerife": {
+        arapca: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+        okunus: "Allahümme salli alâ Muhammedin ve alâ âli Muhammed.",
+        anlam: "Allah'ım, Muhammed'e ve ailesine salât eyle."
+    },
+
+    "Havlelela": {
+        arapca: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        okunus: "Lâ havle ve lâ kuvvete illâ billâh.",
+        anlam: "Güç ve kuvvet ancak Allah'ın yardımıyladır."
+    },
+
+    "Sübhânallâhil Hayyil Kayyûm": {
+        arapca: "سُبْحَانَ اللَّهِ الْحَيِّ الْقَيُّومِ",
+        okunus: "Sübhânallâhil Hayyil Kayyûm.",
+        anlam: "Diri ve her şeyi ayakta tutan Allah'ı tesbih ederim."
+    },
+
+    "Sübhânallâhil Ehadis Samed": {
+        arapca: "سُبْحَانَ اللَّهِ الْأَحَدِ الصَّمَدِ",
+        okunus: "Sübhânallâhil Ehadis Samed.",
+        anlam: "Bir olan ve hiçbir şeye muhtaç olmayan Allah'ı tesbih ederim."
+    },
+
+    "Sübhânallâhir Gafûrir Rahîm": {
+        arapca: "سُبْحَانَ اللَّهِ الْغَفُورِ الرَّحِيمِ",
+        okunus: "Sübhânallâhir Gafûrir Rahîm.",
+        anlam: "Bağışlayan ve merhamet eden Allah'ı tesbih ederim."
+    },
+
+    "Yâ Hayyu Yâ Kayyûm": {
+        arapca: "يَا حَيُّ يَا قَيُّومُ",
+        okunus: "Yâ Hayyu Yâ Kayyûm.",
+        anlam: "Ey daima diri olan ve her şeyi ayakta tutan Allah!"
+    }
+
+});
+    const isim = zikir.value;
+    const dua = duaMetinleri[isim];
+
+    document.getElementById("duaBaslik").innerText = isim;
+
+    document.getElementById("duaArapca").innerText =
+        dua ? dua.arapca : "";
+
+    document.getElementById("duaOkunus").innerText =
+        dua ? dua.okunus : "Dua metni henüz eklenmedi.";
+
+    document.getElementById("duaAnlam").innerText =
+        dua ? dua.anlam : "";
+}
+function aktifZikir(isim) {
+    const tarih = tarihSec.value;
+
+    if (isim === "Sübhânallâhil Hayyil Kayyûm") {
+        return tarih >= "2026-12-10" &&
+               tarih <= "2026-12-19";
+    }
+
+    if (isim === "Sübhânallâhil Ehadis Samed") {
+        return tarih >= "2026-12-20" &&
+               tarih <= "2026-12-29";
+    }
+
+    if (isim === "Sübhânallâhir Gafûrir Rahîm") {
+        return tarih >= "2026-12-30" &&
+               tarih <= "2027-01-08";
+    }
+
+if (isim === "İnşirah Suresi") {
+    const gun = new Date(tarih + "T12:00:00").getDay();
+    return gun === 5;
+}
+
+    // Şaban ayına özel tesbihler
+
+    if (isim === "Yâ Lâtîfü Celle Celâlühü") {
+        return tarih >= "2027-01-09" &&
+               tarih <= "2027-01-18";
+    }
+
+    if (isim === "Yâ Rezzâku Celle Celâlühü") {
+        return tarih >= "2027-01-19" &&
+               tarih <= "2027-01-28";
+    }
+
+    if (isim === "Yâ Azîzü Celle Celâlühü") {
+        return tarih >= "2027-01-29" &&
+               tarih <= "2027-02-07";
+    }
+
+    // Ramazan ayına özel tesbihler
+
+    if (isim === "Yâ Erhamerrâhimîn") {
+        return tarih >= "2027-02-08" &&
+               tarih <= "2027-02-17";
+    }
+
+    if (isim === "Yâ Ğaffârazzünûb") {
+        return tarih >= "2027-02-18" &&
+               tarih <= "2027-02-27";
+    }
+
+    if (isim === "Yâ Muğtikarrigâb") {
+        return tarih >= "2027-02-28" &&
+               tarih <= "2027-03-08";
+    }
+
+
+    return true;
+}
+function goster() {    
+for (const secenek of zikir.options) {
+    secenek.hidden = !aktifZikir(secenek.value);
+    secenek.disabled = !aktifZikir(secenek.value);
+}
+
+if (!aktifZikir(zikir.value)) {
+    zikir.selectedIndex = 0;
+}
+    
+        tabloGoster();
+        duaGoster();
+    let sayi = Number(localStorage.getItem(anahtar())) || 0;
+    let hedef = hedefler[zikir.value];
+    let yuzde = hedef > 0
+    ? Math.min(100, Math.floor(sayi / hedef * 100))
+    : 0;
+
+document.getElementById("ilerlemeIc").style.width =
+    yuzde + "%";
+
+document.getElementById("yuzde").innerText =
+    "%" + yuzde + " tamamlandı";
+   
+    document.getElementById("sayac").innerText = sayi;
+
+    document.getElementById("hedef").innerText =
+        "Günlük hedef: " + (hedef ?? "Belirlenmedi");
+
+    document.getElementById("kalan").innerText =
+        hedef === undefined
+        ? "Kalan: -"
+        : "Kalan: " + Math.max(0, hedef - sayi);
+}
+
+function artir(miktar = 1) {
+    let sayi = Number(localStorage.getItem(anahtar())) || 0;
+    const eskiSayi = sayi;
+
+    sayi = Math.max(0, sayi + miktar);
+    localStorage.setItem(anahtar(), sayi);
+
+    goster();
+    tabloGoster();
+
+    const isim = zikir.value;
+    const hedef = hedefler[isim];
+
+    if (sayi > eskiSayi) {
+
+        if (hedef && eskiSayi < hedef && sayi >= hedef) {
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]);
+            }
+
+            bildirimGoster(
+                "Elhamdülillah! Hedef tamamlandı. Allah kabul etsin."
+            );
+        }
+
+        else if (
+            (isim === "Galip" || isim === "Kelime-i Tevhid") &&
+            Math.floor(sayi / 100) > Math.floor(eskiSayi / 100)
+        ) {
+            if (navigator.vibrate) {
+                navigator.vibrate(250);
+            }
+
+            bildirimGoster(
+                isim + " - " + sayi + " defa okundu."
+            );
+        }
+    }
+}
+
+function bildirimGoster(mesaj) {
+    const eski = document.getElementById("zikirBildirim");
+    if (eski) eski.remove();
+
+    const kutu = document.createElement("div");
+    kutu.id = "zikirBildirim";
+    kutu.innerText = mesaj;
+
+    kutu.style.cssText = `
+        position:fixed;
+        top:20px;
+        left:50%;
+        transform:translateX(-50%);
+        background:#244b3d;
+        color:white;
+        padding:20px;
+        border:2px solid #b6a16b;
+        border-radius:15px;
+        font-size:18px;
+        text-align:center;
+        width:85%;
+        max-width:400px;
+        z-index:9999;
+        box-shadow:0 4px 15px #00000030;
+    `;
+
+    document.body.appendChild(kutu);
+
+    setTimeout(() => kutu.remove(), 3500);
+}
+
+
+function topluEkle() {
+    const kutu = document.getElementById("ekSayi");
+    const miktar = Number(kutu.value);
+
+    if (Number.isInteger(miktar) && miktar > 0) {
+        artir(miktar);
+        kutu.value = "";
+    }
+}
+function sifirla() {
+    localStorage.setItem(anahtar(), 0);
+    goster();
+    tabloGoster();
+}
+zikir.addEventListener("change", goster);
+tarihSec.addEventListener("change", kayitlariGoster);
+
+buguneDon();
+hatimHesapla();
+</script>
+
+</body>
+</html>
