@@ -504,6 +504,28 @@ button:hover {
     <h2>Günlük Zikir Takibim</h2>
     <div id="takipTablosu"></div>
 </div>
+
+<div class="kart">
+    <h2>Yedekleme ve Geri Yükleme</h2>
+
+    <p>Kayıtlarınızı saklayabilir ve başka bir cihaza aktarabilirsiniz.</p>
+
+    <button onclick="yedekle()">
+        📥 Kayıtlarımı Yedekle
+    </button>
+
+    <br><br>
+
+    <button onclick="document.getElementById('yedekDosya').click()">
+        📤 Yedekten Geri Yükle
+    </button>
+
+    <input type="file" id="yedekDosya"
+           accept=".json"
+           onchange="yedekYukle(event)"
+           style="display:none;">
+</div>
+
 <script>
 const tarihSec = document.getElementById("tarihSec");
 const kutular = ["kuran", "tesbih", "dua"];
@@ -1482,6 +1504,81 @@ tarihSec.addEventListener("change", kayitlariGoster);
 
 buguneDon();
 hatimHesapla();
+
+function yedekle() {
+    const kayitlar = {};
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const anahtar = localStorage.key(i);
+        kayitlar[anahtar] = localStorage.getItem(anahtar);
+    }
+
+    const yedek = {
+        uygulama: "Mubarek Gunler ve Zikirler",
+        surum: 1,
+        tarih: new Date().toISOString(),
+        kayitlar: kayitlar
+    };
+
+    const dosya = new Blob(
+        [JSON.stringify(yedek, null, 2)],
+        { type: "application/json" }
+    );
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(dosya);
+    link.download = "zikir-yedek-" +
+        new Date().toISOString().slice(0, 10) + ".json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+async function yedekYukle(event) {
+    const dosya = event.target.files[0];
+
+    if (!dosya) return;
+
+    try {
+        const yedek = JSON.parse(await dosya.text());
+
+        if (
+            yedek.uygulama !== "Mubarek Gunler ve Zikirler" ||
+            yedek.surum !== 1 ||
+            !yedek.kayitlar ||
+            typeof yedek.kayitlar !== "object" ||
+            Array.isArray(yedek.kayitlar)
+        ) {
+            alert("Geçersiz yedekleme dosyası!");
+            return;
+        }
+
+        const kayitlar = Object.entries(yedek.kayitlar);
+
+        if (kayitlar.some(([k, v]) => typeof v !== "string")) {
+            alert("Geçersiz kayıt bulundu!");
+            return;
+        }
+
+        if (!confirm("Yedek geri yüklensin mi? Aynı kayıtların üzerine yazılacaktır.")) {
+            return;
+        }
+
+        for (const [anahtar, deger] of kayitlar) {
+            localStorage.setItem(anahtar, deger);
+        }
+
+        alert("Kayıtlar başarıyla geri yüklendi!");
+        location.reload();
+
+    } catch (hata) {
+        alert("Geri yükleme hatası: " + hata.message);
+    } finally {
+        event.target.value = "";
+    }
+}
+
 </script>
 
 </body>
