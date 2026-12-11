@@ -249,7 +249,11 @@ button:hover {
 </div>
 
 <p id="tarih"></p>
-
+<div style="text-align:center; margin:15px 0;">
+    <button onclick="document.getElementById('tesbihmatik').scrollIntoView({behavior:'smooth'});">
+        📿 Tesbihmatik'e Git ↓
+    </button>
+</div>
     
 
 <div class="kart">
@@ -341,19 +345,23 @@ button:hover {
 <div class="kart">
     <h2>Kur'an-ı Kerim Takibim</h2>
 
-    <label>Cüz numarası:</label>
-    <input type="number" id="cuz" min="1" max="30">
+<div style="display:grid;
+            grid-template-columns: 1fr 85px;
+            gap:12px;
+            align-items:center;
+            max-width:340px;">
 
-    <br><br>
+    <label for="cuz">Cüz numarası:</label>
+    <input type="number" id="cuz" min="1" max="30" style="width:100%; box-sizing:border-box;">
 
-    <label>Başlangıç sayfası:</label>
-    <input type="number" id="baslangic" min="1">
+    <label for="baslangic">Başlangıç sayfası:</label>
+    <input type="number" id="baslangic" min="1" style="width:100%; box-sizing:border-box;">
 
-    <br><br>
+    <label for="bitis">Bitiş sayfası:</label>
+    <input type="number" id="bitis" min="1" style="width:100%; box-sizing:border-box;">
 
-    <label>Bitiş sayfası:</label>
-    <input type="number" id="bitis" min="1">
-<br><br>
+</div>
+<br>
 <button onclick="kuranKaydet()">Kaydet</button>
     <p id="okunanSayfa"></p>
     <h3>Günlük Okuma Geçmişim</h3>
@@ -368,14 +376,23 @@ button:hover {
 </progress>
 
 <p id="hatimYuzde">%0 tamamlandı</p>
-<h3>30 Cüz Takibim</h3>
-<div id="cuzTablosu"></div>
+<details>
+    <summary style="font-weight:bold; font-size:18px;">
+        30 Cüz Takibim
+    </summary>
+    <div id="cuzTablosu"></div>
+</details>
 
    
 </div>
-<div class="kart">
+<div class="kart" id="tesbihmatik">
 
     <h2>Dijital Tesbihmatik</h2>
+    <div style="text-align:right;">
+    <button onclick="window.scrollTo({top:0, behavior:'smooth'});">
+        ↑ Yukarı Dön
+    </button>
+</div>
 <select id="zikir">
     <option>Galip</option>
     <option>Münciye</option>
@@ -496,16 +513,16 @@ const hedefler = {
     "Yâ Erhamerrâhimîn": 100,
     "Yâ Ğaffârazzünûb": 100,
     "Yâ Muğtikarrigâb": 100,
-    "Galip": 500,
+    "Galip": 40,
     "Münciye": 5,
-    "Nâriye": 5,
+    "Nâriye": 10,
     "Kelime-i Tevhid": 1200,
     "Âyetel Kürsî": 5,
     "İhlâs-ı Şerif": 100,
     "Yâsin-i Şerif": 1,
     "İstiğfar": 100,
     "Salavat-ı Şerife": 100,
-    "Havlelela": 500,
+    "Havlevela": 500,
 
     "Sübhânallahi ve bihamdihi": 100,
     "Sübhânallâhil Hayyil Kayyûm": 100,
@@ -706,7 +723,7 @@ if (recebDonem > 0) {
             `).join("")}
 <hr>
 
-<h4>Namaz Sonrası Dua – 11 defa</h4>
+<h4>Namaz Sonrası Dua – 11 defa</h4>s
 
 <p>
 ${recebDonem === 1
