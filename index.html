@@ -237,6 +237,9 @@ button:hover {
     <meta charset="UTF-8">
     <title>Mübarek Günler ve Zikirler</title>
     <link rel="icon" type="image/png" href="icon.png">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#244b3d">
 <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body>
@@ -1580,6 +1583,17 @@ async function yedekYukle(event) {
 }
 
 </script>
-
+<script>
+if ("serviceWorker" in navigator &&
+    location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js")
+        .then(() => {
+            console.log("Offline sistem hazır.");
+        })
+        .catch(error => {
+            console.error("Service Worker hatası:", error);
+        });
+}
+</script>
 </body>
 </html>

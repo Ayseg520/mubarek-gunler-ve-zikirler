@@ -1,0 +1,17 @@
+{
+  "name": "Mübarek Günler ve Zikirler",
+  "short_name": "Zikirler",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e8",
+  "theme_color": "#244b3d",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
