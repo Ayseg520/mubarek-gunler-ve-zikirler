@@ -246,6 +246,12 @@ button:hover {
 
     <h1><h1>Mübarek Günler ve Zikirler</h1></h1>
     <p>Hoş geldiniz.</p>
+    <div style="text-align:center; margin:15px 0;">
+    <button type="button" onclick="googleGiris()">
+        Google ile giriş yap
+    </button>
+    <p id="girisDurumu">Henüz giriş yapılmadı.</p>
+</div>
    <div class="butonlar">
     <button onclick="gunDegistir(-1)">❮</button>
     <input type="date" id="tarihSec">
@@ -1594,6 +1600,50 @@ if ("serviceWorker" in navigator &&
             console.error("Service Worker hatası:", error);
         });
 }
+</script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  
+
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+
+  
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCHhPqidZ-lpC_L8WB5IMTrVxP8awVkdqc",
+    authDomain: "mubarek-gunler-ve-zikirl-c6b11.firebaseapp.com",
+    projectId: "mubarek-gunler-ve-zikirl-c6b11",
+    storageBucket: "mubarek-gunler-ve-zikirl-c6b11.firebasestorage.app",
+    messagingSenderId: "547187872698",
+    appId: "1:547187872698:web:ec0f13edb3bf0e12f28383"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+window.googleGiris = async function () {
+    try {
+        await signInWithPopup(auth, googleProvider);
+    } catch (error) {
+        console.error(error);
+        alert("Giriş yapılamadı: " + error.message);
+    }
+};
+
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+       document.getElementById("girisDurumu").textContent =
+    "Google hesabına giriş yapıldı: " + (user.displayName || "Kullanıcı");
+    }
+});
 </script>
 </body>
 </html>
