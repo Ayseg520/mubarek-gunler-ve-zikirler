@@ -251,6 +251,9 @@ button:hover {
         Google ile giriş yap
     </button>
     <p id="girisDurumu">Henüz giriş yapılmadı.</p>
+    <button type="button" onclick="firebaseTest()">
+    Firebase Bağlantı Testi
+</button>
 </div>
    <div class="butonlar">
     <button onclick="gunDegistir(-1)">❮</button>
@@ -1606,7 +1609,8 @@ if ("serviceWorker" in navigator &&
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
   
 
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 
@@ -1644,6 +1648,25 @@ onAuthStateChanged(auth, (user) => {
     "Google hesabına giriş yapıldı: " + (user.displayName || "Kullanıcı");
     }
 });
+window.firebaseTest = async function () {
+    const user = auth.currentUser;
+
+    if (!user) {
+        alert("Önce Google hesabınızla giriş yapın.");
+        return;
+    }
+
+    try {
+        await setDoc(doc(db, "users", user.uid, "test", "baglanti"), {
+            durum: "Bağlantı başarılı",
+            tarih: new Date().toISOString()
+        });
+
+        alert("Firebase kayıt işlemi başarılı!");
+    } catch (error) {
+        alert("Kayıt hatası: " + error.message);
+    }
+};
 </script>
 </body>
 </html>
