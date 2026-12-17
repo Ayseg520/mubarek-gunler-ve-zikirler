@@ -1431,6 +1431,9 @@ function artir(miktar = 1) {
 
     sayi = Math.max(0, sayi + miktar);
     localStorage.setItem(anahtar(), sayi);
+    if (window.tesbihFirebaseKaydet) {
+    window.tesbihFirebaseKaydet(anahtar(), sayi);
+}
 
     goster();
     tabloGoster();
@@ -1665,6 +1668,25 @@ window.firebaseTest = async function () {
         alert("Firebase kayıt işlemi başarılı!");
     } catch (error) {
         alert("Kayıt hatası: " + error.message);
+    }
+};
+window.tesbihFirebaseKaydet = async function (kayitAnahtari, sayi) {
+    const user = auth.currentUser;
+
+    if (!user) return;
+
+    try {
+        await setDoc(
+            doc(db, "users", user.uid, "tesbih",
+                encodeURIComponent(kayitAnahtari)),
+            {
+                anahtar: kayitAnahtari,
+                sayi: sayi,
+                tarih: new Date().toISOString()
+            }
+        );
+    } catch (error) {
+        console.error("Tesbih kayıt hatası:", error);
     }
 };
 </script>
